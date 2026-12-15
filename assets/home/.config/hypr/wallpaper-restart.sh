@@ -27,10 +27,10 @@ first_wallpaper() {
 }
 
 WALL="${1:-}"
-if [[ -z "$WALL" && -s "$STATE_FILE" ]]; then
-	WALL="$(<"$STATE_FILE")"
+if [[ -z "$WALL" ]]; then
+	WALL="$HOME/.config/hypr/wallpapers/mountains.png"
 fi
-if [[ -z "$WALL" || ! -f "$WALL" ]]; then
+if [[ ! -f "$WALL" ]]; then
 	WALL="$(first_wallpaper)"
 fi
 WALL="${WALL/#\~/$HOME}"

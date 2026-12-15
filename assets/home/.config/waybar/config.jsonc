@@ -11,8 +11,10 @@
         "custom/l_end",
         "hyprland/workspaces",
         "custom/r_end",
-        "custom/spotify",
         "custom/padd"
+    ],
+    "modules-center": [
+        "custom/spotify"
     ],
     "modules-right": [
         "custom/padd",

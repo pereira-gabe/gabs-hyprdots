@@ -34,7 +34,7 @@ setopt longlistjobs
 
 # Key bindings
 bindkey -e
-# Backspace: some terminals send ^H instead of ^?; map both to one character.
+# Backspace: QTerminal may send ^H instead of ^?, so map both to one char.
 bindkey '^?' backward-delete-char
 bindkey '^H' backward-delete-char
 bindkey '^W' backward-kill-word
@@ -42,8 +42,8 @@ bindkey '^[[3;5~' kill-word
 bindkey '^[[1;5C' forward-word
 bindkey '^[[1;5D' backward-word
 
-# Alt+Backspace: delete a single word, not the whole path.
-# zsh includes '/' in WORDCHARS, so backward-kill-word would eat directories.
+# Alt+Backspace: apaga apenas uma palavra (como no fish), nao o caminho/argumento inteiro.
+# Por padrao o zsh tem '/' em WORDCHARS, entao backward-kill-word apaga diretorios completos.
 backward-kill-word-only() {
 	local WORDCHARS=''
 	zle backward-kill-word
@@ -81,14 +81,18 @@ alias ff='firefox &'
 alias xx='g++'
 alias codec='code ~/Temp'
 alias gif='kitten icat'
-alias sl='kitten icat ~/Pictures/text-here.png'
+alias sl='~/.local/bin/sl'
+
+open() {
+    xdg-open "$@" &>/dev/null & disown
+}
 
 # Kali-style two-line prompt: @ and path in pure white (#FFFFFF), $ in blue like the user.
 PROMPT=$'%f┌──(%B%F{blue}%n%F{#ffffff}@%F{blue}%m%b%f)-[%B%F{#ffffff}%(6~.%-1~/…/%4~.%5~)%b%f]\n%f└─%B%F{blue}%(#.#.$)%b%f '
 PROMPT2='%F{blue}%_> %f'
 PROMPT_EOL_MARK=''
 
-# Keep the terminal tab/window title as user@host: path.
+# Keep the QTerminal tab/window title in the same user@host: path format.
 set_terminal_title() { print -Pn "\e]0;%n@%m: %~\a" }
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd set_terminal_title

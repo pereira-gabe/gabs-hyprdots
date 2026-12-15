@@ -2,10 +2,16 @@ assets/home/.config/opencode/service.json
 assets/home/.config/gh/hosts.yml
 assets/home/.config/spotify/
 assets/home/.config/mozilla/
-assets/home/.config/Code/User/globalStorage/
 assets/home/.local/
 .git-credentials
 *.token
+
+# VSCode (keep only User settings/keybindings)
+assets/home/.config/Code/*
+!assets/home/.config/Code/User/
+assets/home/.config/Code/User/*
+!assets/home/.config/Code/User/keybindings.json
+!assets/home/.config/Code/User/settings.json
 
 *~
 *.swp
