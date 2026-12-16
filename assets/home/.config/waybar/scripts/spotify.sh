@@ -27,10 +27,10 @@ else
 fi
 
 if [[ "$status" == "Playing" ]]; then
-	text="$(json_escape "$track") <span color='#1db954'></span>"
+	text="SPOTIFY $(json_escape "$track")"
 	class="playing"
 else
-	text=" $(json_escape "$track") <span color='#1db954'></span>"
+	text="PAUSED $(json_escape "$track")"
 	class="paused"
 fi
 
