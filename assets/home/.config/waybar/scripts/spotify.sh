@@ -17,7 +17,7 @@ title="$(playerctl -p "$player" metadata title 2>/dev/null || true)"
 album="$(playerctl -p "$player" metadata album 2>/dev/null || true)"
 
 json_escape() {
-	printf '%s' "$1" | tr '\n' ' ' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'
+	printf '%s' "$1" | tr '\n' ' ' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'
 }
 
 if [[ -n "$artist" && -n "$title" ]]; then
@@ -27,10 +27,10 @@ else
 fi
 
 if [[ "$status" == "Playing" ]]; then
-	text="<span color='#1db954'></span> $(json_escape "$track")"
+	text="$(json_escape "$track") <span color='#1db954'></span>"
 	class="playing"
 else
-	text="<span color='#1db954'></span> $(json_escape "$track")"
+	text=" $(json_escape "$track") <span color='#1db954'></span>"
 	class="paused"
 fi
 
