@@ -11,9 +11,6 @@
         "custom/l_end",
         "hyprland/workspaces",
         "custom/r_end",
-        "custom/padd"
-    ],
-    "modules-center": [
         "custom/spotify"
     ],
     "modules-right": [
@@ -21,7 +18,6 @@
         "custom/l_end",
         "memory",
         "temperature",
-        "custom/gpu",
         "custom/r_end",
         "custom/l_end",
         "network",
@@ -57,9 +53,9 @@
         }
     },
     "network": {
-        "format-wifi": "直 {signalStrength}%",
-        "format-ethernet": " wired",
-        "format-disconnected": "睊",
+        "format-wifi": "󰤢 {signalStrength}%",
+        "format-ethernet": "  ",
+        "format-disconnected": "󰤭 ",
         "on-click": "~/.config/waybar/scripts/wifi-menu.py",
         "on-click-right": "nm-connection-editor"
     },
@@ -97,8 +93,8 @@
         "on-scroll-down": "playerctl previous"
     },
     "pulseaudio": {
-        "format": "{icon} {volume}",
-        "format-muted": "婢",
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 ",
         "on-click": "pavucontrol -t 3",
         "on-click-middle": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
@@ -121,7 +117,7 @@
     },
     "pulseaudio#microphone": {
         "format": "{format_source}",
-        "format-source": "",
+        "format-source": "",
         "format-source-muted": "",
         "on-click": "pavucontrol -t 4",
         "on-click-middle": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
@@ -143,9 +139,9 @@
       "format-warning": "{icon} {capacity}%",
       "format-critical": "{icon} {capacity}%",
       "format-charging": "<span font-family='Font Awesome 7 Free'></span> {capacity}%",
-      "format-plugged": "  {capacity}%",
+      "format-plugged": "󰚥 {capacity}%",
       "format-alt": "{icon} {time}",
-      "format-full": "  {capacity}%",
+      "format-full": "󰚥",
       "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
     },
     // Intel coretemp sensor; adjust or remove on CPUs with another hwmon path.
@@ -154,14 +150,14 @@
         "input-filename": "temp1_input",
         "interval": 2,
         "critical-threshold": 90,
-        "format": "CPU {temperatureC}°C ",
-        "tooltip-format": "CPU: {temperatureC}°C "
+        "format": "  {temperatureC}°C",
+        "tooltip-format": "  : {temperatureC}°C"
     },
-    "custom/gpu": {
-        "exec": "~/.config/waybar/scripts/gpu-temp.sh",
-        "return-type": "json",
-        "interval": 5
-    },
+    // "custom/gpu": {
+    //     "exec": "~/.config/waybar/scripts/gpu-temp.sh",
+    //     "return-type": "json",
+    //     "interval": 5
+    // },
     "memory": {
         "interval": 30,
         "format": " {used:0.1f}G",
@@ -169,7 +165,7 @@
         "max-length": 10
     },
     "backlight": {
-        "format": "{icon} {percent}%",
+        "format": " {icon} {percent}%",
         "format-icons": [
             "",
             "",
@@ -186,8 +182,9 @@
         "min-length": 6
     },
     "clock": {
-        "format": "{:%R 󰃭 %m·%d·%y}",
+        "format": "{:%a %d %b %H:%M}",
         "tooltip-format": "<tt>{calendar}</tt>",
+        "on-click": "zenity --calendar --title=Calendário --text=' ' >/dev/null 2>&1 &",
         "calendar": {
             "mode": "month",
             "mode-mon-col": 3,
