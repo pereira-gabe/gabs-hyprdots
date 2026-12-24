@@ -1,4 +1,5 @@
-@define-color bar-bg #000000; 
+@define-color bar-bg rgba(0, 0, 0, 0);
+@define-color island-bg #000000;
 @define-color main-bg #1a2530;
 @define-color main-fg #ffffff;
 @define-color amber #ffb454;
@@ -25,10 +26,19 @@ window#waybar {
     border-radius: 0;
 }
 
+.modules-left,
+.modules-center,
+.modules-right {
+    background: @island-bg;
+    border-radius: 12px;
+    margin: 4px 6px;
+    padding: 0 8px;
+}
+
 #workspaces {
     background: transparent;
     margin: 0;
-    padding: 0 8px;
+    padding: 0 4px;
 }
 
 #workspaces button {
@@ -41,7 +51,7 @@ window#waybar {
     min-width: 6px;
     min-height: 6px;
     padding: 0;
-    margin: 13px 4px;
+    margin: 12px 4px;
     font-size: 0;
     transition: all 0.2s ease;
 }
@@ -66,7 +76,7 @@ window#waybar {
     background-color: #ffffff;
     min-width: 20px;
     min-height: 6px;
-    margin: 13px 4px;
+    margin: 12px 4px;
     border-radius: 999px;
 }
 
@@ -74,7 +84,7 @@ window#waybar {
     background-color: @amber;
     min-width: 12px;
     min-height: 6px;
-    margin: 13px 4px;
+    margin: 12px 4px;
 }
 
 #custom-launcher,
@@ -92,14 +102,14 @@ window#waybar {
 #custom-r_end {
     color: @main-fg;
     background: transparent;
-    margin: 2px 0;
+    margin: 0;
     padding: 0 6px;
 }
 
 #custom-launcher {
     color: #ffffff;
     background: transparent;
-    padding: 0 10px 0 10px;
+    padding: 0 10px 0 8px;
     font-size: 14px;
     font-weight: 700;
     margin: 0;
@@ -108,12 +118,11 @@ window#waybar {
 #custom-spotify {
     color: #d7dde3;
     padding: 0 10px;
-    margin-left: 4px;
 }
 
 #clock {
     color: #f2f4f7;
-    padding: 0 8px;
+    padding: 0 10px;
 }
 
 #custom-r_end,

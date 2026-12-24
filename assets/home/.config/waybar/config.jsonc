@@ -1,7 +1,7 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 32,
+    "height": 38,
     "exclusive": true,
     "gtk-layer-shell": true,
     "margin-top": 0,
@@ -40,9 +40,9 @@
         }
     },
     "network": {
-        "format-wifi": "WIFI {signalStrength}%",
-        "format-ethernet": "ETH",
-        "format-disconnected": "NET OFF",
+        "format-wifi": " {signalStrength}%",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
         "on-click": "~/.config/waybar/scripts/wifi-menu.py",
         "on-click-right": "nm-connection-editor"
     },
@@ -68,8 +68,8 @@
     },
     "pulseaudio#microphone": {
         "format": "{format_source}",
-        "format-source": "󰍬 {volume}%",
-        "format-source-muted": "󰍭 {volume}%",
+        "format-source": "󰍬",
+        "format-source-muted": "󰍭",
         "on-click": "pavucontrol -t 4",
         "on-click-middle": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
         "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ +5%",
@@ -101,13 +101,13 @@
         "input-filename": "temp1_input",
         "interval": 2,
         "critical-threshold": 90,
-        "format": "CPU {temperatureC}°C ",
-        "tooltip-format": "CPU: {temperatureC}°C "
+        "format": "{temperatureC}°C",
+        "tooltip-format": "{temperatureC}°C"
     },
     "memory": {
         "interval": 30,
-        "format": "RAM {used:0.1f}G",
-        "format-alt": "RAM {percentage}%",
+        "format": "{used:0.1f}G",
+        "format-alt": "{percentage}%",
         "max-length": 10
     },
     "clock": {

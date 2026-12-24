@@ -10,18 +10,20 @@ RELOAD=0
 DRY_RUN=0
 FORCE_CONFIGS=0
 SET_SHELL=0
+INSTALL_HYPRSPACE=0
 
 usage() {
 	cat <<'EOF'
 Usage: ./install.sh [options]
 
 Options:
-  -p, --packages   Install the packages listed in packages/ (pacman + yay).
-  -r, --reload     Reload Hyprland, Waybar and Dunst after installing.
-  -s, --shell      Set zsh as the login shell for the current user.
-  -f, --force      Replace ~/.gitconfig when it already exists.
-  -n, --dry-run    Print the actions without changing files.
-  -h, --help       Show this help.
+  -p, --packages    Install the packages listed in packages/ (pacman + yay).
+  -r, --reload      Reload Hyprland, Waybar and Dunst after installing.
+  -s, --shell       Set zsh as the login shell for the current user.
+  -f, --force       Replace ~/.gitconfig when it already exists.
+  -H, --hyprspace   Install and enable the Hyprspace plugin.
+  -n, --dry-run     Print the actions without changing files.
+  -h, --help        Show this help.
 
 Existing files are backed up under
 $XDG_STATE_HOME/dotfiles-backups/<timestamp> (default: ~/.local/state).
@@ -34,6 +36,7 @@ while (($#)); do
 	-r | --reload) RELOAD=1 ;;
 	-s | --shell) SET_SHELL=1 ;;
 	-f | --force) FORCE_CONFIGS=1 ;;
+	-H | --hyprspace) INSTALL_HYPRSPACE=1 ;;
 	-n | --dry-run) DRY_RUN=1 ;;
 	-h | --help)
 		usage
@@ -90,12 +93,14 @@ install_file() {
 	local dest="$2"
 	local rel="${dest#"$HOME"/}"
 
-	if [[ -e "$dest" ]]; then
+	if [[ -e "$dest" || -L "$dest" ]]; then
 		if [[ "$rel" == ".gitconfig" && $FORCE_CONFIGS -eq 0 ]]; then
 			printf 'skip %s (already exists; use --force to replace)\n' "$rel"
 			return 0
 		fi
-		if ((DRY_RUN)); then
+		if cmp -s "$src" "$dest" 2>/dev/null; then
+			printf 'ok %s\n' "$rel"
+		elif ((DRY_RUN)); then
 			printf 'backup %s\n' "$rel"
 		else
 			backup_path "$dest"
@@ -111,15 +116,14 @@ install_file() {
 	cp -a "$src" "$dest"
 
 	case "$rel" in
-	.config/hypr/scripts/* | .config/waybar/scripts/* | .config/dunst/scripts/*)
+	.config/hypr/scripts/* | .config/waybar/scripts/* | .config/waybar-alt/scripts/* | .config/dunst/scripts/*)
 		chmod +x "$dest"
 		;;
-	.config/hypr/wallpaper-restart.sh | .config/waybar/restart.sh)
+	.config/hypr/wallpaper-restart.sh | .config/waybar/restart.sh | .config/waybar-alt/restart.sh)
 		chmod +x "$dest"
 		;;
 	esac
 
-	# Flameshot and similar tools store absolute paths.
 	if grep -Iq '@HOME@' "$dest" 2>/dev/null; then
 		sed -i "s|@HOME@|$HOME|g" "$dest"
 	fi
@@ -168,6 +172,24 @@ set_login_shell() {
 	run chsh -s "$zsh_path"
 }
 
+install_hyprspace() {
+	if ! command -v hyprpm >/dev/null 2>&1; then
+		printf 'install.sh: hyprpm is not installed; skipping Hyprspace.\n' >&2
+		return 0
+	fi
+
+	if hyprpm list 2>/dev/null | grep -qi 'Hyprspace'; then
+		run hyprpm update
+		run hyprpm enable Hyprspace
+		return 0
+	fi
+
+	run hyprpm update
+	run hyprpm add https://github.com/KZDKM/Hyprspace
+	run hyprpm enable Hyprspace
+	run hyprpm reload
+}
+
 if ((INSTALL_PACKAGES)); then
 	install_packages
 fi
@@ -184,23 +206,38 @@ while IFS= read -r -d '' tracked; do
 	install_file "$src" "$HOME/$rel"
 done < <(git -C "$DOTFILES_DIR" ls-files -z -- assets/home)
 
-if ((!DRY_RUN)); then
+if ((DRY_RUN)); then
+	printf 'mkdir -p %q\n' "$HOME/.config/hypr/wallpapers"
+else
 	mkdir -p "$HOME/.config/hypr/wallpapers"
+fi
 
-	if compgen -G "$DOTFILES_DIR/assets/wallpapers/*" >/dev/null; then
-		find "$DOTFILES_DIR/assets/wallpapers" -maxdepth 1 -type f \
-			\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \
-			-o -iname '*.webp' -o -iname '*.gif' \) \
-			-exec cp -n {} "$HOME/.config/hypr/wallpapers/" \;
-	fi
+if compgen -G "$DOTFILES_DIR/assets/wallpapers/*" >/dev/null; then
+	while IFS= read -r -d '' wallpaper; do
+		dest="$HOME/.config/hypr/wallpapers/$(basename "$wallpaper")"
+		if [[ -e "$dest" ]]; then
+			continue
+		fi
+		if ((DRY_RUN)); then
+			printf 'install %q\n' ".config/hypr/wallpapers/$(basename "$wallpaper")"
+		else
+			cp -n "$wallpaper" "$dest"
+		fi
+	done < <(find "$DOTFILES_DIR/assets/wallpapers" -maxdepth 1 -type f \
+		\( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \
+		-o -iname '*.webp' -o -iname '*.gif' \) -print0)
+fi
 
-	if command -v systemctl >/dev/null 2>&1; then
-		systemctl --user enable --now hyprpolkitagent.service 2>/dev/null || true
-	fi
+if command -v systemctl >/dev/null 2>&1; then
+	run systemctl --user enable --now hyprpolkitagent.service
 fi
 
 if ((SET_SHELL)); then
 	set_login_shell
+fi
+
+if ((INSTALL_HYPRSPACE)); then
+	install_hyprspace
 fi
 
 if ((RELOAD)) && ((!DRY_RUN)); then
@@ -221,12 +258,10 @@ Backups:        $BACKUP_DIR
 
 Next steps:
   1. Edit ~/.gitconfig with your name and e-mail (and run: gh auth login).
-  2. Put wallpapers in ~/.config/hypr/wallpapers, then run:
-       ~/.config/hypr/wallpaper-restart.sh
-  3. Log out and select Hyprland in your display manager.
-  4. Use zsh as your login shell (skip if you passed --shell):
+  2. Log out and select Hyprland in your display manager.
+  3. Use zsh as your login shell (skip if you passed --shell):
        chsh -s /usr/bin/zsh
-  5. Optional Hyprspace plugin:
+  4. Optional Hyprspace plugin (skip if you passed --hyprspace):
        hyprpm add https://github.com/KZDKM/Hyprspace
        hyprpm enable Hyprspace
 EOF

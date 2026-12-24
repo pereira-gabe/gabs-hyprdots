@@ -2,6 +2,7 @@ hyprland
 hyprlock
 hyprpicker
 hyprpolkitagent
+hyprpm
 waybar
 kitty
 rofi

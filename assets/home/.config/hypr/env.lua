@@ -4,3 +4,5 @@ hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 
 -- Use zsh for newly spawned terminals without waiting for a full re-login.
 hl.env("SHELL", "/usr/bin/zsh")
+
+hl.env("GTK_THEME", "Adwaita-dark")
