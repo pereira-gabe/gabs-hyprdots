@@ -11,6 +11,16 @@
     "editor.fontSize": 16,
   // Disable telemetry
   "telemetry.telemetryLevel": "off",
+  // Disable notifications / prompts
+  "update.mode": "none",
+  "extensions.ignoreRecommendations": true,
+  "extensions.autoCheckUpdates": false,
+  "extensions.autoUpdate": "off",
+  "workbench.tips.enabled": false,
+  "git.ignoreMissingGitWarning": true,
+  "git.ignoreRebaseWarning": true,
+  "git.ignoreLegacyWarning": true,
+  "npm.fetchOnlinePackageInfo": false,
   // Zen mode
   "editor.fontLigatures": true,
   "window.autoDetectColorScheme": true,
@@ -25,10 +35,6 @@
   "workbench.welcomePage.walkthroughs.openOnInstall": false,
   "breadcrumbs.enabled": false,
   "workbench.startupEditor": "none",
-  // Não restaurar nada ao abrir/fechar
-  "window.restoreWindows": "none",
-  "workbench.editor.restoreEditors": false,
-  "workbench.editor.restoreViewState": false,
   "terminal.integrated.enablePersistentSessions": false,
   "terminal.integrated.persistentSessionReviveProcess": "never",
   "editor.lightbulb.enabled": "off",
@@ -166,5 +172,10 @@
     "*.db3": "${capture}.${extname}-*",
     "*.sdb": "${capture}.${extname}-*",
     "*.s3db": "${capture}.${extname}-*"
+  },
+  "workbench.iconTheme": "Monokai Pro (Filter Spectrum) Icons",
+  "workbench.preferredLightColorTheme": "Monokai Pro (Filter Spectrum)",
+  "extensions.supportAgentsWindow": {
+    "monokai.theme-monokai-pro-vscode": true
   },
 }
